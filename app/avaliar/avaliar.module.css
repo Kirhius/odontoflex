@@ -246,3 +246,46 @@
   font-weight: 700;
   color: var(--color-mint-deep);
 }
+
+.patientField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.patientLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.patientInput {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 16px; /* 16px evita o zoom automatico do iPhone ao focar */
+  color: var(--color-ink);
+  width: 100%;
+}
+
+.patientInput::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.patientInput:focus-visible {
+  outline: 2px solid var(--color-mint-deep);
+  outline-offset: 1px;
+}
+
+.patientLine {
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.patientLine strong {
+  color: var(--color-ink);
+}

@@ -57,8 +57,10 @@ function ProcedureDots({ colors }) {
   if (colors.length === 0) return null;
 
   const maxPerRow = 3;
-  const radius = colors.length <= 3 ? 3.6 : 3;
-  const step = radius * 2 + 2.4;
+  // Bolinhas maiores quando ha poucos procedimentos; encolhem so um pouco
+  // quando ha muitos, para continuarem cabendo no dente.
+  const radius = colors.length === 1 ? 5.2 : colors.length <= 3 ? 4.5 : 3.8;
+  const step = radius * 2 + 1.8;
 
   const rows = [];
   for (let i = 0; i < colors.length; i += maxPerRow) {
@@ -82,7 +84,7 @@ function ProcedureDots({ colors }) {
             r={radius}
             fill={color}
             stroke="#fff"
-            strokeWidth="1"
+            strokeWidth="1.2"
           />
         ));
       })}

@@ -73,6 +73,8 @@ export default function AvaliarPage() {
   const [planOrder, setPlanOrder] = useState([]);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  // Nome do paciente (opcional): vive so na memoria da pagina, nunca e salvo.
+  const [patientName, setPatientName] = useState("");
   const pdfAssetsRef = useRef(null);
 
   useEffect(() => {
@@ -240,7 +242,7 @@ export default function AvaliarPage() {
   async function getPdfDoc() {
     const assets = pdfAssetsRef.current ?? (await loadPdfAssets());
     pdfAssetsRef.current = assets;
-    return buildPdf(assets, { items: pdfRows });
+    return buildPdf(assets, { items: pdfRows, patientName });
   }
 
   async function handleExportPdf() {
@@ -309,6 +311,20 @@ export default function AvaliarPage() {
       {step === 1 && (
         <section className={styles.section}>
           <h1 className={styles.title}>Odontograma</h1>
+
+          <label className={styles.patientField}>
+            <span className={styles.patientLabel}>Nome do paciente (opcional)</span>
+            <input
+              type="text"
+              value={patientName}
+              onChange={(e) => setPatientName(e.target.value)}
+              placeholder="Aparece no topo do PDF"
+              className={styles.patientInput}
+              maxLength={80}
+              autoComplete="off"
+              enterKeyHint="done"
+            />
+          </label>
 
           <div className={styles.segmented} role="tablist" aria-label="Dentição">
             <button
@@ -432,6 +448,12 @@ export default function AvaliarPage() {
             Do menos ao mais complexo. Use as setas para priorizar. No PDF, o mesmo procedimento em
             vários dentes aparece numa linha só.
           </p>
+
+          {patientName.trim() && (
+            <p className={styles.patientLine}>
+              Paciente: <strong>{patientName.trim()}</strong>
+            </p>
+          )}
 
           <div className={styles.summaryRow}>
             <div className={styles.summaryChip}>
